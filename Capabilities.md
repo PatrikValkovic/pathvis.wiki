@@ -42,13 +42,13 @@ Our target is to provide users knowledge of how different algorithms works in di
 Library self can generate following configurations in grid-space:
 - Empty configuration, where will be no obtacles.
 - Random obtacles configuration, where will be few solid obtacles.
-- Maze configuration, where will library generate maze with more possible ways.
+- Maze configuration, where library will generate maze with more possible ways.
 - Random throughput configuration, where each cell will have random weight.
 - Transition throughput configuration, where will be random cells with height weight (primary cells) and weights will be smaller based on distance from the primary cell.
 
 Library self can generate following configurations in world-space:
-- Random positive configuration, where nodes will be places randomly and weights od edges will be positive.
-- Random negative configuration, where nodes will be places randomly and weights of edges can have negative value.
+- Random positive configuration, where nodes will be placed randomly and weights od edges will be positive.
+- Random negative configuration, where nodes will be placed randomly and weights of edges can have negative value.
 
 Library self will have prepared configurations, that will represent interesting situations (typically best-cases and worst-cases) for algorithms.
 
