@@ -25,6 +25,6 @@ The proccesses of algorithms are visualized using Bloc graphic library.
 
 Visualziation will take place in two primary spaces. First is grid space, where will be proccess of algorithm visualized by color of the column. Second space is ordinary graph view, where proccess will be visualized by different color of edges and nodes. Possible realization is below.
 
-![Island visualziation](../island_graph.png)
+![Island visualziation](island_graph.png)
 
 Each algortihm can set own group of properties, that will be show on nodes, respectively edges.
