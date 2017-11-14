@@ -14,6 +14,8 @@ Heruistic algortihms:
 - Greedy search 
 - A-star (A*)
 
+Basic set of metric based heuristics (euclidean, manhattan, chebyshev)
+
 Another algorithms, that can be implemented in the future:
 - Bellman-Forg algorithm (edges with negative values)
 - Floyd-Warshall algorithm (all-to-all path searching algorithm)
@@ -32,6 +34,10 @@ Each algortihm can set its own own group of properties, that will be shown on no
 Each algorithm will also have text output that describes what's happening in the algorithm and will inform user about workflow of the algorithm.
 
 If you are planning to build your own renderer, or if you interesting of how it works under the hood, there will be wiki section for that soon.
+
+## Heuristic extensibility
+
+For heuristic based algorithms, there will be way to extend application by new heuristics in standard manner.
 
 ## Space building
 
