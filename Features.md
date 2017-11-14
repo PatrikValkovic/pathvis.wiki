@@ -14,7 +14,10 @@ Heruistic algortihms:
 - Greedy search 
 - A-star (A*)
 
-Basic set of metric based heuristics (euclidean, manhattan, chebyshev)
+For heruistic algortihms, following heruistics will be implemented:
+- euclidean
+- manhattan
+- chebyshev
 
 Another algorithms, that can be implemented in the future:
 - Bellman-Forg algorithm (edges with negative values)
