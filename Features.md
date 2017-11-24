@@ -4,17 +4,17 @@ Library is still in development, so following section is just a draft of feature
 
 Library will be able to visualize basic path-finding algortihms. Library currently targets only one-to-n algortihms, that means path between two points (or possibly paths between point and all other points). Algorithms for finding shortest paths between all nodes are currently out of scope of this library.
 
-Non-heruistic algortihms:
+Non-heuristic algortihms:
 - Random search
 - Breath-first search (BFS)
 - Depth-first search (DFS)
 - Dijkstra's algorithm
 
-Heruistic algortihms:
+Heuristic algortihms:
 - Greedy search 
 - A-star (A*)
 
-For heruistic algortihms, following heruistics will be implemented:
+For heuristic algortihms, following heuristics will be implemented:
 - euclidean
 - manhattan
 - chebyshev
