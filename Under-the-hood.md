@@ -14,6 +14,8 @@ Algorithms must inherit from Algorithm class. Class must redefine `run` method t
 
 ## Spaces
 
+Spaces are the most general concept. They are responsible for synchronizations between algorithms and renderers and cover up renderers, renderes and generators.
+
 ## Renderers
 
 ## Generators
