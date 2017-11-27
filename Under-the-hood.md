@@ -18,8 +18,12 @@ Algorithms must inherit from Algorithm class. Class must redefine `run` method t
 
 ## Generators
 
+Purpose of generators are generating of graph. Not all generators are suited for all spaces, so space have `generators` methods, that returns collection of generators, with which can space work. Generators have `generate` method, that must returns instance of `GraphContainer` class with created graph.
+
+Because spaces, algorithms, generators and renderers can customize `Node` and `Edge` classes, generators cannot create instances directly, but they must call `self nodeClass` and `self edgeClass` methods, that will return customized classes. For example `self nodeClass new position: 1@1`.
+
 ## Notificators
 
 Notificators are classes, that inherits from `Notificator` class and are chained with specific Space. Their reponsibility is to inform space about changes, that were made in the algorithm, so the space can be rerendered. Base interface for notificators are defined in `Notificator` class in protocol `messages`. Inherited notificators can define own methods, but the `Notificator` interfaces is the only one exposed to algorithms.
 
-Notificator class are chained with the space with `notificatorClass` method, that must returns class.
+Notificator class are chained with the space with `notificatorClass` method, that must returns class of the custom notificator.
