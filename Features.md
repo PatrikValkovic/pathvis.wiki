@@ -36,7 +36,7 @@ Each algortihm can set its own own group of properties, that will be shown on no
 
 Each algorithm will also have text output that describes what's happening in the algorithm and will inform user about workflow of the algorithm.
 
-If you are planning to build your own renderer, or if you interesting of how it works under the hood, there will be wiki section for that soon.
+If you are planning to build your own renderer, or if you interesting of how it works under the hood, visir our wiki page [Under the Hood](https://github.com/PatrikValkovic/pathvis/wiki/Under-the-Hood).
 
 ## Heuristic extensibility
 
