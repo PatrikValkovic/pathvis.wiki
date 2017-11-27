@@ -1,0 +1,11 @@
+This page describes main architectural decisions, that we made. Please consider this as documentation page for concepts of the app.
+
+## Graph
+
+App works on general graph, where nodes are represent as instances of `Node` class and edges are represent as instances of `Edge` class. Edges have `self from` and `self to` attributes, which mean the direction of the edge. Nodes have methods to manipulate with edges (`self edges`, `self addEdge`, `self removeEdge`), that manipulate with inner list of edges. Node stores only edges, that starts in that node (not ending there). Based on the previous paragraph, library use **oriented multigraph** representation.
+
+There is options, to extend `Node` and `Edge` classes dynamically. Every object that manipulate with the graph (that includes algorithms, spaces, renderers and generators) can define `ownEdge:` or `:ownNode` methods **on the class**. That method accept base Node class and must return the extended class. This is usually done by defining new class and then by calling `^ CreatedClass clone superclass: aBaseClass`, but the way is on you. Just note, that this method can be called repeatedly and aBaseClass don't need to be Node class itself, so method should use only parameter and should not modify global classes.
+
+## Algorithms
+
+Algorithms must inherit from Algorithm class. Class must redefine `run` method that is invoked when user press the start button. Algorithm must use `self notify` method (which return instance of `Notificator`) to notify renderer about changes.
