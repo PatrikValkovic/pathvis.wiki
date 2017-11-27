@@ -14,9 +14,23 @@ Algorithms must inherit from Algorithm class. Class must redefine `run` method t
 
 ## Spaces
 
-Spaces are the most general concept. They are responsible for synchronizations between algorithms and renderers and cover up renderers, renderes and generators.
+Spaces are the most general concept. They are responsible for synchronizations between algorithms and renderers and cover up renderers, renderes and generators. All spaces must inherit from `Space` class.
+
+Spaces should rewrite following methods **on the class**:
+- readyTouse (default false): Should return true, if is space prepared for use. For example abstract spaces, thats are abstract or base for another spaces, should return false. App then uses all spaces, that reeturns true from this method.
+- spaceName: It must return name of the space in readable string format. This field is used as label in situation, where is space used.
+- description: Optional field, that should describe the space. Default value is empty string.
+
+Spaces should rewrite following method **on the instance**:
+- generators: Method must returns collection of generator classes, that are suited for the space. The straightforward approach is to inherit from `GraphGenerator` class custom class, from which will inherit all generators suited for the space. Then you can simple call `^ GeneratorForThisSpace subclasses`.
+- notificatorClass: Method must return notificator class, that will be used in the algorithm.
+- rendererClass: Method must return renderer class, that will be used as renderer.
 
 ## Renderers
+
+Renderes are responsible for visually rendering of the space and the graph inside it. Renderers should inherit from `Renderer` class, but it is not required. Renderer is fully managed by the space itself (or the space notificator), so for algorithm is renderer fully transparent.
+
+If you want to change design of the space, simple inherit from space renderer, rewrite all desired methods and use it in the own space (which should also inherit from original space).
 
 ## Generators
 
@@ -29,3 +43,12 @@ Because spaces, algorithms, generators and renderers can customize `Node` and `E
 Notificators are classes, that inherits from `Notificator` class and are chained with specific Space. Their reponsibility is to inform space about changes, that were made in the algorithm, so the space can be rerendered. Base interface for notificators are defined in `Notificator` class in protocol `messages`. Inherited notificators can define own methods, but the `Notificator` interfaces is the only one exposed to algorithms.
 
 Notificator class are chained with the space with `notificatorClass` method, that must returns class of the custom notificator.
+
+## Engine
+
+`Engine` is the base class, that tailors algorithms, renderers and spaces together. The engine contain basic workflow, that can be customized by different generators, spaces or algorithms. For this purposes, Engine provide following methods:
+- generator:aGenerator - set custom generator
+- algorithm:aAlgorithm - set custom algorithm
+- space:aSpace - set custom space
+
+After setting of the property, Engine will care of disposing old objects and recreate new configuration with the new properties.
