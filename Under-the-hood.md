@@ -19,3 +19,7 @@ Algorithms must inherit from Algorithm class. Class must redefine `run` method t
 ## Generators
 
 ## Notificators
+
+Notificators are classes, that inherits from `Notificator` class and are chained with specific Space. Their reponsibility is to inform space about changes, that were made in the algorithm, so the space can be rerendered. Base interface for notificators are defined in `Notificator` class in protocol `messages`. Inherited notificators can define own methods, but the `Notificator` interfaces is the only one exposed to algorithms.
+
+Notificator class are chained with the space with `notificatorClass` method, that must returns class.
