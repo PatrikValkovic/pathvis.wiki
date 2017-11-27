@@ -8,7 +8,7 @@ There is options, to extend `Node` and `Edge` classes dynamically. Every object 
 
 ## Algorithms
 
-Algorithms must inherit from Algorithm class. Class must redefine `run` method that is invoked when user press the start button. Algorithm must use `self notify` method (which return instance of `Notificator`) to notify renderer about changes.
+Algorithms must inherit from Algorithm class. Class must redefine `run` method that is invoked when user press the start button. During the run, algorithm must use `self notify` method (which return instance of `Notificator`) to notify renderer about changes. Each call of notify represent one step in the simulation. Sent information should contains at least textual description of what happen.
 
 //TODO how to set start and end symbols
 
