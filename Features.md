@@ -20,7 +20,7 @@ For heuristic algortihms, following heuristics will be implemented:
 - chebyshev
 
 Another algorithms, that can be implemented in the future:
-- Bellman-Forg algorithm (edges with negative values)
+- Bellman-Ford algorithm (edges with negative values)
 - Floyd-Warshall algorithm (all-to-all path searching algorithm)
 - Any-angle path planning
 
