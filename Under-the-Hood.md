@@ -10,8 +10,6 @@ There is options, to extend `Node` and `Edge` classes dynamically. Every object 
 
 Algorithms must inherit from Algorithm class. Class must redefine `run` method that is invoked when user press the start button. During the run, algorithm must use `self notify` method (which return instance of `Notificator`) to notify renderer about changes. Each call of notify represent one step in the simulation. Sent information should contains at least textual description of what happen.
 
-//TODO how to set start and end symbols
-
 ## Spaces
 
 Spaces are the most general concept. They are responsible for synchronizations between algorithms and renderers and cover up renderers, renderes and generators. All spaces must inherit from `Space` class.
